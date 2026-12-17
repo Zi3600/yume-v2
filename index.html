@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yumé — Coffee &amp; Pastry</title>
+<meta name="description" content="Coffee, matcha and freshly baked pastries. Pauwengraaf 69.">
+<meta name="theme-color" content="#f6efe4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head><body class="is-home">
+<header class="top"><a href="./" aria-label="Yumé — home"><img src="img/logo.png" alt="Yumé Coffee &amp; Pastry" width="626" height="253"></a><a class="priv priv--top" href="privacy.html">Privacy policy</a></header>
+<main class="stage">
+  <img class="stage__img" src="img/hero.jpg" alt="A shelf of cookbooks and blue-and-white porcelain in warm evening light">
+  <nav class="main" aria-label="Main"><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></nav>
+</main>
+<footer class="foot"><span>Tue–Thu &amp; Sun 10–18:30</span><a href="https://www.google.com/maps/search/?api=1&query=Pauwengraaf+69" target="_blank" rel="noopener">Pauwengraaf 69</a><span>Fri–Sat 10–20</span><a class="priv priv--foot" href="privacy.html">Privacy policy</a></footer>
+<script>
+// logo easter egg:
+//   1st click on the header logo -> DVD effect right away: it bounces around the screen
+//   click it while it bounces     -> it springs straight back into the header
+//   9 more clicks on the header logo -> SiteOnSight unlocks: the logo turns into the SiteOnSight logo,
+//                                       bounces again, and links to siteonsight.be
+// Esc also puts a bouncing logo back. The counter resets on reload.
+var NEEDED=9; // clicks on the header logo, after the first bounce, before SiteOnSight unlocks
+(function(){
+  var link=document.querySelector('.top a'),img=link.querySelector('img'),box=null,raf=0,played=false,count=0,held=false,egg=false;
+  function stop(){cancelAnimationFrame(raf);if(box){box.remove();box=null}img.style.visibility='';held=false;
+    document.removeEventListener('keydown',esc);window.removeEventListener('pointerup',rel);window.removeEventListener('pointercancel',rel)}
+  function esc(e){if(e.key==='Escape')stop()}
+  function rel(){held=false}
+  function start(){
+    var r=img.getBoundingClientRect(),h=r.height,w=egg?h*185/84:r.width,x=r.left,y=r.top,sp=Math.max(160,innerWidth*.16),a=Math.PI*(.2+Math.random()*.1),vx=sp*Math.cos(a)*(Math.random()<.5?-1:1),vy=sp*Math.sin(a),t=0;
+    box=document.createElement('a');box.href=egg?'https://siteonsight.be':'./';if(egg){box.target='_blank';box.rel='noopener';box.title='siteonsight.be'}
+    box.style.cssText='position:fixed;z-index:50;left:0;top:0;display:block;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;width:'+w+'px;height:'+h+'px;will-change:transform';
+    var pic=img.cloneNode();pic.removeAttribute('width');pic.removeAttribute('height');pic.alt=img.alt;pic.draggable=false;
+    pic.style.cssText='display:block;width:100%;height:100%;filter:'+getComputedStyle(img).filter;box.appendChild(pic);
+    box.addEventListener('pointerdown',function(){held=true}); // stand still while pressed so a click always lands
+    box.addEventListener('click',function(e){if(egg)return;e.preventDefault();stop()}); // springs straight back
+    document.body.appendChild(box);img.style.visibility='hidden';
+    document.addEventListener('keydown',esc);window.addEventListener('pointerup',rel);window.addEventListener('pointercancel',rel);
+    function tick(ts){
+      var dt=t?Math.min((ts-t)/1000,.05):0;t=ts;
+      if(!held){x+=vx*dt;y+=vy*dt}
+      var mx=innerWidth-w,my=innerHeight-h;
+      if(x<0){x=0;vx=Math.abs(vx)}else if(x>mx){x=mx;vx=-Math.abs(vx)}
+      if(y<0){y=0;vy=Math.abs(vy)}else if(y>my){y=my;vy=-Math.abs(vy)}
+      box.style.transform='translate('+x+'px,'+y+'px)';raf=requestAnimationFrame(tick)
+    }
+    raf=requestAnimationFrame(tick)
+  }
+  link.addEventListener('click',function(e){
+    if(egg)return; // header logo is now a real link to siteonsight.be
+    e.preventDefault();
+    if(box)return;
+    if(!played){played=true;start();return}
+    if(++count>=NEEDED){
+      egg=true;img.src='img/siteonsight.png';img.alt='SiteOnSight';img.removeAttribute('width');img.removeAttribute('height');
+      link.href='https://siteonsight.be';link.target='_blank';link.rel='noopener';link.title='siteonsight.be';link.setAttribute('aria-label','SiteOnSight');
+      start()
+    }
+  });
+})();
+</script>
+</body></html>
