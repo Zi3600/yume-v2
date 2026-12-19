@@ -1,0 +1,29 @@
+{
+ "groups": [
+  { "items": [
+   { "name": "Espresso", "price": "2.50" },
+   { "name": "Americano", "price": "3.00" },
+   { "name": "Cortado", "price": "3.50" },
+   { "name": "Flat White", "price": "3.80" },
+   { "name": "Cappuccino", "price": "3.80" },
+   { "name": "Latte", "price": "4.00" },
+   { "name": "Iced Latte", "price": "4.50" },
+   { "name": "Iced Americano", "price": "3.50" },
+   { "name": "Extras", "desc": "Syrup +0.50\nFruit purée +0.50\nCoconut milk +0.50\nExtra shot +0.70" }
+  ] },
+  { "items": [
+   { "name": "Matcha Latte", "price": "6.00", "desc": "Hot or iced." },
+   { "name": "Chai Latte", "price": "4.50" },
+   { "name": "Iced Spanish Latte", "price": "5.00" },
+   { "name": "Hibiscus Iced Tea", "price": "4.00" },
+   { "name": "Soft Drinks", "price": "3.50" }
+  ] },
+  { "items": [
+   { "name": "Carrot Cake", "price": "4.50" },
+   { "name": "Cinnamon Roll", "price": "5.00", "desc": "Freshly baked pastries at the counter.", "note": true }
+  ] },
+  { "items": [
+   { "desc": "Tue–Thu & Sun 10–18:30\nFri–Sat 10–20\nClosed on Monday" }
+  ] }
+ ]
+}

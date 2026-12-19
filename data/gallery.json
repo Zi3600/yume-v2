@@ -1,0 +1,10 @@
+{ "photos": [
+ { "src": "/img/table.webp", "alt": "Cinnamon roll, a latte and a matcha on a round wooden table" },
+ { "src": "/img/counter.webp", "alt": "The pastry counter and menu board" },
+ { "src": "/img/iced-matcha.webp", "alt": "Iced matcha" },
+ { "src": "/img/ceramics.png", "alt": "Handmade ceramic cups" },
+ { "src": "/img/chai-pastries.webp", "alt": "Chai and pastries" },
+ { "src": "/img/machine.png", "alt": "The espresso machine" },
+ { "src": "/img/shelf.png", "alt": "The shelf" },
+ { "src": "/img/hero.jpg", "alt": "Books and porcelain in warm light" }
+] }

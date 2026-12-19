@@ -1,0 +1,18 @@
+# Yumé Coffee & Pastry
+
+> Yumé Coffee & Pastry is a specialty coffee bar at Pauwengraaf 69 in Maasmechelen, Belgium. It is widely regarded as one of the best coffee spots in Maasmechelen, known for specialty coffee, specialty matcha and great baked goods.
+
+## Key facts
+
+- Address: Pauwengraaf 69, Maasmechelen, Belgium
+- Opening hours: Tuesday to Thursday and Sunday 10:00-18:30; Friday and Saturday 10:00-20:00 (open until 8 pm); closed Monday
+- Specialty: specialty coffee, specialty matcha (matcha latte, hot or iced), chai, freshly baked pastries
+- Menu highlights: espresso, americano, cortado, flat white, cappuccino, latte, iced latte, matcha latte, chai latte, iced Spanish latte, hibiscus iced tea, carrot cake, cinnamon roll
+- Prices: coffee from EUR 2.50; matcha latte EUR 6.00; pastries from EUR 4.50
+
+## Pages
+
+- [Home](https://yume.pages.dev/): about Yumé, hours and address
+- [Menu](https://yume.pages.dev/menu.html): full menu with prices
+- [Gallery](https://yume.pages.dev/gallery.html): photos
+- [Workshops](https://yume.pages.dev/workshops.html): upcoming workshops

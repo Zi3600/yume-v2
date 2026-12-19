@@ -1,0 +1,15 @@
+name = "yume"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+# Secrets (NOT in this file): ADMIN_PASSWORD and SESSION_SECRET
+#   npx wrangler pages secret put ADMIN_PASSWORD --project-name yume
+#   npx wrangler pages secret put SESSION_SECRET --project-name yume
+
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "29e9dc9f7c5c43c492699a642e104206"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "yume-images"
